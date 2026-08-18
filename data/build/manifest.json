@@ -1,0 +1,24 @@
+{
+  "build_date": "2026-08-13",
+  "chunk_count": 15,
+  "embedding_model": {
+    "id": "BAAI/bge-small-en-v1.5",
+    "revision": "Xenova/bge-small-en-v1.5-onnx",
+    "dimensions": 384
+  },
+  "sources": [
+    {
+      "id": "seed-sf-ca-housing",
+      "name": "Seed corpus \u2014 SF Admin Code Ch. 37 highlights, AB 1482, Ellis, Rent Board guides",
+      "authority": "mixed",
+      "url": "see per-chunk url fields",
+      "sha256": "seed",
+      "fetched": "2026-08-03"
+    }
+  ],
+  "artifact_hashes": {
+    "corpus.jsonl": "eb3832380bcd57f490ffe7b28108fd4bb92e374ae9493afa6860d93f09ed97a2",
+    "embeddings.npy": "3b445a3abd44f1e5b97d28958a380fdd74a85e538037e420943162ee1655865d"
+  },
+  "notes": "Seed corpus for demo/handoff. Replace by expanding ingest once design \u00a712 fetch/parse questions are resolved. Passages are normalized excerpts tied to official URLs; re-verify against primary sources when refreshing."
+}
