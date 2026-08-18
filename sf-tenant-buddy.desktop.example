@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SF Tenant Buddy
+Comment=Offline SF/CA housing-law source lookup
+# After copying this file, set Exec to the full path of start-sf-tenant-buddy.sh
+# Example: Exec=/home/you/SF-tenant-buddy/start-sf-tenant-buddy.sh
+Exec=PLACEHOLDER_PATH/start-sf-tenant-buddy.sh
+Path=PLACEHOLDER_PATH
+Icon=utilities-terminal
+Terminal=true
+Categories=Office;Education;
+StartupNotify=true

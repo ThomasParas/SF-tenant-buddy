@@ -1,0 +1,33 @@
+# Source registry for the ingestion pipeline (design §4, §6.1).
+# The agent must resolve and verify canonical URLs at fetch time and record the
+# resolved URL in the build manifest — do not trust these paths blindly.
+#
+# Open questions (design §12) — surface, do not silently decide:
+# 1. Do SF AmLegal pages block automated fetching? If so, archive manually and
+#    document the manual step here.
+# 2. Are Rent Board fact sheets clean HTML or scanned PDFs (OCR changes parse)?
+# 3. Does Ch. 37 numbering parse cleanly, or need special subsection handling?
+
+sources:
+  - id: sfadmin-ch37
+    name: SF Administrative Code Chapter 37
+    authority: primary  # primary | guidance | summary
+    # Expected location — verify at ingest time:
+    url_hint: "https://codelibrary.amlegal.com/"
+    notes: "Emphasis on § 37.9 (just cause / OMI) and § 37.9B (buyouts)."
+
+  - id: sfrb-factsheets
+    name: SF Rent Board fact sheets and topic guides
+    authority: guidance
+    url_hint: "https://www.sf.gov/"
+    notes: "Plain-language guidance, not law. Never outranks primary in display."
+
+  - id: ca-civil-ab1482
+    name: CA Civil Code §§ 1946.2, 1947.12 (AB 1482)
+    authority: primary
+    url_hint: "https://leginfo.legislature.ca.gov/"
+
+  - id: ca-gov-ellis
+    name: CA Government Code § 7060 et seq. (Ellis Act)
+    authority: primary
+    url_hint: "https://leginfo.legislature.ca.gov/"

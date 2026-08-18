@@ -1,0 +1,49 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Environment / secrets (none expected; keep the habit)
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Type checkers / test caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ingestion working copies: raw archives can be large.
+# Keep the directory via .gitkeep; do not commit downloaded bytes by default.
+data/raw/**
+!data/raw/.gitkeep
+
+# data/build/ IS meant to be committed once real artifacts exist
+# (corpus.jsonl, embeddings.npy, manifest.json). Do not ignore it.
+
+# Private working notes — not for the handoff repo
+build-playbook.md
+
+# Large ONNX weights — download via: python -m ingest.download_model
+data/models/

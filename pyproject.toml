@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sf-tenant-buddy"
+version = "0.1.0"
+description = "Offline SF/CA housing-law source lookup for tenant counselors at grassroots nonprofits. Retrieval only — no generation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "onnxruntime",
+    "numpy",
+    "rank_bm25",
+    "fastapi",
+    "uvicorn[standard]",
+    "jinja2",
+    "pyyaml",
+    "tokenizers",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+ingest = [
+    "httpx",
+    "beautifulsoup4",
+    "lxml",
+    "pypdf",
+]
+dev = [
+    "httpx",
+    "beautifulsoup4",
+    "lxml",
+    "pypdf",
+]
+
+[project.scripts]
+sf-tenant-buddy-ingest = "ingest.run:main"
+sf-tenant-buddy-eval = "eval.run_eval:main"
+
+[tool.setuptools.packages.find]
+include = ["app*", "ingest*", "eval*"]
+
+[tool.setuptools.package-data]
+app = ["templates/*.html"]

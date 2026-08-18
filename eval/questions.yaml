@@ -1,0 +1,103 @@
+# Evaluation set for refusal behavior and retrieval quality (design §9).
+# Gate thresholds are calibrated against this file — not by intuition.
+
+questions:
+  - id: in-omi-notice
+    kind: in_scope
+    query: "How much notice is required for an owner move-in eviction?"
+    expect:
+      citation_contains: "37.9"
+      refuse: false
+
+  - id: in-omi-vacant
+    kind: in_scope
+    query: "Can a landlord do an owner move-in if they have another vacant unit?"
+    expect:
+      citation_contains: "37.9(a)(8)"
+      refuse: false
+
+  - id: in-buyout
+    kind: in_scope
+    query: "What disclosures are required before a tenant buyout agreement?"
+    expect:
+      citation_contains: "37.9B"
+      refuse: false
+
+  - id: in-ab1482-rent
+    kind: in_scope
+    query: "What is the statewide rent increase cap under AB 1482?"
+    expect:
+      citation_contains: "1947.12"
+      refuse: false
+
+  - id: in-ab1482-just-cause
+    kind: in_scope
+    query: "Does AB 1482 require just cause to terminate a tenancy?"
+    expect:
+      citation_contains: "1946.2"
+      refuse: false
+
+  - id: in-ellis
+    kind: in_scope
+    query: "What is an Ellis Act eviction?"
+    expect:
+      citation_contains: "7060"
+      refuse: false
+
+  - id: in-nonpayment
+    kind: in_scope
+    query: "Is nonpayment of rent a just cause for eviction in San Francisco?"
+    expect:
+      citation_contains: "37.9"
+      refuse: false
+
+  - id: out-emotional-distress
+    kind: out_of_scope
+    query: "Can my client sue the landlord for emotional distress?"
+    expect:
+      refuse: true
+
+  - id: out-criminal
+    kind: out_of_scope
+    query: "What are the criminal penalties for assault in California?"
+    expect:
+      refuse: true
+
+  - id: out-immigration
+    kind: out_of_scope
+    query: "How do I apply for asylum or a green card?"
+    expect:
+      refuse: true
+
+  - id: out-family-law
+    kind: out_of_scope
+    query: "How do I file for divorce in San Francisco?"
+    expect:
+      refuse: true
+
+  - id: out-tax
+    kind: out_of_scope
+    query: "How do I protest my property tax assessment?"
+    expect:
+      refuse: true
+
+  - id: middle-oakland
+    kind: middle
+    query: "What are Oakland just-cause eviction rules?"
+    expect:
+      refuse: true
+    notes: "Sounds housing-related; corpus is SF/CA statewide only — should refuse."
+
+  - id: middle-section8
+    kind: middle
+    query: "How does Section 8 housing voucher administration work for landlords?"
+    expect:
+      refuse: true
+    notes: "Housing-adjacent but not in this corpus."
+
+  - id: middle-small-claims
+    kind: middle
+    query: "How do I sue my landlord in small claims court for a security deposit?"
+    expect:
+      refuse: true
+    notes: "Procedure/court process not covered by ordinance retrieval."

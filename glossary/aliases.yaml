@@ -1,0 +1,46 @@
+# Hand-curated query aliases for retrieval expansion (design §7.2, §11).
+# Non-technical staff can audit and extend this file.
+#
+# Structure allows a future Tagalog column without schema breakage:
+#   - term: owner move-in
+#     aliases: [OMI, ...]
+#     tagalog: null   # reserved; vetted translations only — never machine-fill
+#
+# Expansion example: OMI → owner move-in → citation hint 37.9(a)(8)
+
+aliases:
+  - term: owner move-in
+    aliases:
+      - OMI
+      - owner move in
+      - owner-move-in
+    citation_hint: "37.9(a)(8)"
+    tagalog: null
+
+  - term: just cause
+    aliases:
+      - just-cause
+      - good cause eviction
+    citation_hint: "37.9"
+    tagalog: null
+
+  - term: buyout
+    aliases:
+      - buy-out
+      - buyout agreement
+    citation_hint: "37.9B"
+    tagalog: null
+
+  - term: Ellis Act
+    aliases:
+      - ellis
+      - ellis eviction
+    citation_hint: "Gov. Code 7060"
+    tagalog: null
+
+  - term: AB 1482
+    aliases:
+      - statewide rent cap
+      - tenant protection act
+    citation_hint: "Civil Code 1946.2"
+    tagalog: null
